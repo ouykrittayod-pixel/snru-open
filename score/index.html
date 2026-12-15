@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SNRU Open · ผู้ตัดสิน</title>
+<meta name="description" content="นับแต้มในสนามสำหรับผู้ตัดสิน">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1F4FA8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SNRU ผู้ตัดสิน">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+html,body{margin:0;height:100%;background:#F4F7F5;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#14211A}
+#app{position:fixed;top:env(safe-area-inset-top);left:env(safe-area-inset-left);right:env(safe-area-inset-right);bottom:env(safe-area-inset-bottom);width:calc(100% - env(safe-area-inset-left) - env(safe-area-inset-right));height:calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom));border:0;display:block;background:#F4F7F5}
+#ld{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#F4F7F5;z-index:2;transition:opacity .3s}
+#ld.off{opacity:0;pointer-events:none}
+#ld img{width:96px;height:96px;border-radius:22px}
+#ld b{font-size:18px}
+#ld span{font-size:14px;opacity:.7}
+.sp{width:26px;height:26px;border:3px solid currentColor;border-right-color:transparent;border-radius:50%;animation:r .8s linear infinite;opacity:.6}
+@keyframes r{to{transform:rotate(360deg)}}
+#err{display:none;flex-direction:column;align-items:center;gap:10px}
+#err a,#err button{font:inherit;font-size:15px;padding:10px 18px;border-radius:12px;border:1px solid currentColor;background:none;color:inherit;text-decoration:none;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="ld" role="status">
+  <img src="icon-192.png" alt="">
+  <b>SNRU Open · ผู้ตัดสิน</b>
+  <div class="sp" id="sp" aria-hidden="true"></div>
+  <span id="msg">กำลังเปิด…</span>
+  <div id="err"><button onclick="location.reload()">ลองใหม่</button><a href="https://script.google.com/macros/s/AKfycbwz-mwLPzpx9ThCgUF7rReDlx54SLOwcv7BQmS7u3zosEZzsd51Qy_j3EUoGkw8uhj6DA/exec?page=score" target="_blank" rel="noopener">เปิดในเบราว์เซอร์</a></div>
+</div>
+<iframe id="app" title="SNRU Open · ผู้ตัดสิน" src="https://script.google.com/macros/s/AKfycbwz-mwLPzpx9ThCgUF7rReDlx54SLOwcv7BQmS7u3zosEZzsd51Qy_j3EUoGkw8uhj6DA/exec?page=score" allow="screen-wake-lock; fullscreen; autoplay; clipboard-write; clipboard-read; vibrate" allowfullscreen></iframe>
+<script>
+(function(){
+  var ld = document.getElementById('ld'), done = false;
+  document.getElementById('app').addEventListener('load', function(){ done = true; ld.classList.add('off'); });
+  setTimeout(function(){ if (done) return; document.getElementById('sp').style.display = 'none';
+    document.getElementById('msg').textContent = 'เปิดช้ากว่าปกติ · เน็ตอาจช้าหรือหลุด';
+    document.getElementById('err').style.display = 'flex'; }, 20000);
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
+})();
+</script>
+</body>
+</html>
